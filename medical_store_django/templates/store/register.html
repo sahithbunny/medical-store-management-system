@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Register | MediStore{% endblock %}
+{% block content %}<div class="auth-card"><h1>Create account</h1><p class="muted">New accounts are registered with Staff access.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary full">Register</button></form>
+<p class="muted center">Already registered? <a href="{% url 'login' %}">Login</a></p></div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard | MediStore{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">Welcome, {{ user.first_name|default:user.username }}.</p></div><span class="role-pill">{% if is_admin %}ADMIN{% else %}STAFF{% endif %}</span></div>
+<div class="stats">
+<div class="stat"><span>Medicines</span><strong>{{ medicine_count }}</strong></div>
+<div class="stat"><span>Total bills</span><strong>{{ bill_count }}</strong></div>
+<div class="stat"><span>Today's sales</span><strong>₹{{ today_sales|floatformat:2 }}</strong></div>
+<div class="stat warning"><span>Low stock</span><strong>{{ low_stock_count }}</strong></div>
+<div class="stat danger"><span>Expired batches</span><strong>{{ expired_count }}</strong></div>
+</div>
+<div class="panel"><div class="panel-head"><h2>Recent bills</h2><a href="{% url 'bill_list' %}">View all →</a></div>
+<table><thead><tr><th>Bill no.</th><th>Customer</th><th>Date</th><th>Total</th></tr></thead><tbody>
+{% for bill in recent_bills %}<tr><td><a href="{% url 'bill_detail' bill.pk %}">{{ bill.bill_number }}</a></td><td>{{ bill.customer_name }}</td><td>{{ bill.created_at|date:"d M Y, h:i A" }}</td><td>₹{{ bill.total_amount }}</td></tr>{% empty %}<tr><td colspan="4" class="empty">No bills created yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

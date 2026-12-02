@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Create Bill | MediStore{% endblock %}
+{% block content %}<div class="page-heading"><div><p class="eyebrow">CHECKOUT</p><h1>Create a bill</h1><p class="muted">Choose available, non-expired medicine batches.</p></div></div>
+<form method="post" class="panel bill-form">{% csrf_token %}<h2>Customer details</h2>{{ form.as_p }}<h2>Medicine items</h2>
+<div id="items"><div class="bill-row"><select name="medicine_id" required><option value="">Select medicine</option>{% for m in medicines %}<option value="{{ m.pk }}">{{ m.name }} · {{ m.batch_number }} · ₹{{ m.price_per_unit }} · stock {{ m.quantity }}</option>{% endfor %}</select><input type="number" name="quantity" min="1" placeholder="Qty" required></div></div>
+<button type="button" class="btn light" onclick="addRow()">+ Add another item</button><div class="actions"><button class="btn primary">Generate bill</button></div></form>
+<script>
+function addRow(){const first=document.querySelector('.bill-row');const row=first.cloneNode(true);row.querySelector('select').value='';row.querySelector('input').value='';document.getElementById('items').appendChild(row);}
+</script>{% endblock %}

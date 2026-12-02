@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="form-card"><h1>Delete medicine?</h1><p>Are you sure you want to delete <strong>{{ object }}</strong>?</p><form method="post">{% csrf_token %}<button class="btn danger">Yes, delete</button> <a class="btn light" href="{% url 'medicine_list' %}">Cancel</a></form></div>{% endblock %}

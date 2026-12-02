@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Medicines | MediStore{% endblock %}
+{% block content %}<div class="page-heading"><div><p class="eyebrow">INVENTORY</p><h1>Medicines</h1><p class="muted">Track products, batches, stock and expiry.</p></div>{% if user.is_superuser or user.profile.is_admin %}<a class="btn primary" href="{% url 'medicine_add' %}">+ Add medicine</a>{% endif %}</div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search medicine or batch number"><button class="btn dark">Search</button></form>
+<div class="panel"><table><thead><tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Unit price</th><th>Status</th><th></th></tr></thead><tbody>
+{% for m in medicines %}<tr><td><strong>{{ m.name }}</strong><small>{{ m.unit }}</small></td><td>{{ m.batch_number }}</td><td>{{ m.expiry_date|date:"d M Y" }}</td><td>{{ m.quantity }}</td><td>₹{{ m.price_per_unit }}</td><td>{% if m.is_expired %}<span class="tag red">Expired</span>{% elif m.is_low_stock %}<span class="tag amber">Low stock</span>{% else %}<span class="tag green">Available</span>{% endif %}</td><td>{% if user.is_superuser or user.profile.is_admin %}<a href="{% url 'medicine_edit' m.pk %}">Edit</a> · <a class="danger-link" href="{% url 'medicine_delete' m.pk %}">Delete</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7" class="empty">No medicines found.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}
